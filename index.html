@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terra Mala — Olio extravergine d'oliva, Seminara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F6F1E7;
+  --ivory-2:#EDE5D4;
+  --ink:#22271B;
+  --ink-soft:#5B6150;
+  --gold:#B8914A;
+  --gold-light:#EAC992;
+  --terracotta:#C8672F;
+  --silk:#E7DCC6;
+  --line:rgba(34,39,27,.16);
+  --serif:"Cormorant Garamond","Times New Roman",serif;
+  --sans:"Jost","Helvetica Neue",Arial,sans-serif;
+  --wrap:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ivory);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+html[data-lang="it"] [lang="en"],html[data-lang="en"] [lang="it"]{display:none!important}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+.eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--gold)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(40px,5.4vw,76px)}
+h2 em,h1 em{font-style:italic;font-weight:400}
+p+p{margin-top:1.1em}
+section{padding:clamp(80px,11vw,160px) 0}
+
+/* Header */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s,color .4s,box-shadow .4s;color:#fff}
+.site-header .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1400px;margin:0 auto;padding:22px 32px}
+.brand{font-family:var(--serif);font-size:24px;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:34px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:400}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .3s}
+.nav a:hover{border-color:currentColor}
+.lang{display:flex;gap:4px;font-size:13px;letter-spacing:.14em;font-weight:400}
+.lang button{background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;padding:6px 8px;opacity:.55}
+.lang button[aria-pressed="true"]{opacity:1;border-bottom:1px solid currentColor}
+.lang button:focus-visible,.nav a:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.site-header.solid{background:rgba(246,241,231,.94);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+
+.burger{display:none;position:relative;width:44px;height:44px;margin-right:-10px;background:none;border:0;color:inherit;cursor:pointer}
+.burger span{position:absolute;left:10px;right:10px;top:50%;height:1.5px;background:currentColor;transform:translateY(-4px);transition:transform .3s}
+.burger span+span{transform:translateY(4px)}
+.burger[aria-expanded="true"] span{transform:rotate(45deg)}
+.burger[aria-expanded="true"] span+span{transform:rotate(-45deg)}
+.burger:focus-visible{outline:2px solid var(--gold)}
+
+/* Hero */
+.hero{--hero-h:max(100vh,340px);position:relative;height:var(--hero-h);padding:0;overflow:hidden;background:#1b1f15 center/cover no-repeat;color:#fff;display:grid;place-items:end center;text-align:center}
+.hero .video{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero .video iframe{position:absolute;top:50%;left:50%;width:max(100vw,calc(var(--hero-h)*1.7778));height:max(56.25vw,var(--hero-h));transform:translate(-50%,-50%);border:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,14,.45) 0%,rgba(20,24,14,.12) 35%,rgba(20,24,14,.55) 100%)}
+.hero .inner{position:relative;z-index:2;padding:0 24px clamp(48px,9vh,96px)}
+.hero .mark{width:clamp(70px,8vw,110px);margin:0 auto 28px}
+.hero h1{font-size:clamp(34px,4.6vw,64px);letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+.hero .payoff{margin-top:20px;font-size:13px;letter-spacing:.32em;text-transform:uppercase;font-weight:400;color:var(--gold-light)}
+.hero .scroll{position:absolute;z-index:2;bottom:34px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero .scroll::after{content:"";width:1px;height:44px;background:rgba(255,255,255,.7)}
+
+@supports (height:100svh){.hero{--hero-h:max(100svh,340px)}}
+
+/* Intro */
+.intro{text-align:center}
+.intro .lead{font-family:var(--serif);font-size:clamp(28px,3.5vw,48px);line-height:1.28;max-width:21em;margin:26px auto 0}
+.intro .lead em{color:var(--gold)}
+
+/* Split blocks */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+.split.rev>.media{order:2}
+.media{position:relative;overflow:hidden}
+.media img{width:100%;height:100%;object-fit:cover}
+.media.tall{aspect-ratio:4/5}
+.media.wide{aspect-ratio:3/2}
+.copy h2{margin:18px 0 28px}
+.copy p{color:var(--ink-soft);max-width:34em}
+.balance{background:var(--ivory-2)}
+
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+.facts dt{font-family:var(--serif);font-size:clamp(34px,3.6vw,50px);line-height:1}
+.facts dd{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:400;color:var(--ink-soft);margin-top:10px}
+
+/* Wide image band */
+.band{padding:0;height:min(78vh,760px)}
+.band img{width:100%;height:100%;object-fit:cover}
+
+/* Cultivar */
+.section-head{max-width:46em;margin-bottom:clamp(48px,6vw,84px)}
+.section-head h2{margin:18px 0 24px}
+.section-head p{color:var(--ink-soft)}
+.cultivar-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.cultivar{padding:48px 48px 12px 0}
+.cultivar+.cultivar{padding:48px 0 12px 48px;border-left:1px solid var(--line)}
+.cultivar .num{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:22px}
+.cultivar h3{font-size:clamp(36px,4vw,56px);margin:6px 0 10px}
+.cultivar .role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;margin-bottom:20px}
+.cultivar p{color:var(--ink-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+.chips li{font-size:13px;letter-spacing:.06em;font-weight:400;padding:6px 14px;border:1px solid var(--line);border-radius:999px}
+
+/* Oils */
+.oils{background:var(--ink);color:var(--ivory)}
+.oils .section-head p{color:rgba(246,241,231,.7)}
+.oil{display:grid;grid-template-columns:5fr 6fr;min-height:640px}
+.oil+.oil{margin-top:32px}
+.oil .plate{position:relative;overflow:hidden;display:grid;place-items:center;padding:56px;min-height:420px}
+.oil .plate img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;opacity:.9}
+.oil .plate .name{position:relative;font-family:var(--serif);font-size:clamp(72px,10vw,150px);letter-spacing:.1em;line-height:1}
+.oil.seta .plate{background:var(--silk);color:var(--ink)}
+.oil.lino .plate{background:var(--terracotta);color:#fff}
+.oil.lino{grid-template-columns:6fr 5fr}
+.oil.lino .plate{order:2}
+.oil .sheet{background:var(--ivory);color:var(--ink);padding:clamp(36px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.oil .sheet h3{font-size:clamp(34px,3.6vw,50px);margin:14px 0 22px}
+.oil .sheet p{color:var(--ink-soft)}
+.spec{margin-top:34px;border-top:1px solid var(--line)}
+.spec div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}
+.spec dt{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--gold);padding-top:3px}
+.btn{display:inline-block;margin-top:34px;align-self:flex-start;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;padding:16px 30px;border:1px solid var(--ink);transition:background .3s,color .3s}
+.btn:hover{background:var(--ink);color:var(--ivory)}
+
+/* Family */
+.family .steps{margin-top:36px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
+.step h3{font-size:30px;font-style:italic;color:var(--gold)}
+.step p{color:var(--ink-soft)}
+
+/* Contact */
+.contact{background:var(--ivory-2);text-align:center}
+.contact h2{margin:18px auto 22px;max-width:14em}
+.contact p{color:var(--ink-soft);max-width:34em;margin:0 auto}
+.contact .mail{display:inline-block;margin-top:40px;font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
+.contact .ig{display:block;margin-top:22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
+
+footer{background:var(--ink);color:rgba(246,241,231,.72);padding:64px 0 40px;font-size:15px}
+footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
+footer .flogo{filter:invert(1);opacity:.92;margin-bottom:22px}
+footer a{color:var(--ivory)}
+footer .legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(246,241,231,.16);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* Menu panel and touch targets: phones and tablets */
+@media (max-width:1080px){
+  .wrap{padding:0 max(22px,env(safe-area-inset-right)) 0 max(22px,env(safe-area-inset-left))}
+  .site-header .bar{gap:12px;padding:10px max(22px,env(safe-area-inset-right)) 10px max(22px,env(safe-area-inset-left))}
+  .brand{font-size:19px;margin-right:auto;padding:8px 0}
+  .lang button{min-width:44px;min-height:44px}
+  .lang button[aria-pressed="true"]{border-bottom:0;text-decoration:underline;text-underline-offset:6px}
+  .burger{display:block}
+  .nav{display:flex;visibility:hidden;opacity:0;position:absolute;top:100%;left:0;right:0;height:calc(100vh - 100%);height:calc(100dvh - 100%);flex-direction:column;gap:0;padding:12px max(22px,env(safe-area-inset-right)) 32px max(22px,env(safe-area-inset-left));overflow-y:auto;background:var(--ivory);color:var(--ink);transition:opacity .3s,visibility .3s}
+  .nav a{font-family:var(--serif);font-size:30px;line-height:1.2;letter-spacing:0;text-transform:none;padding:16px 0;border-bottom:1px solid var(--line)}
+  .menu-open .nav{visibility:visible;opacity:1}
+  .menu-open .site-header{background:var(--ivory);color:var(--ink);backdrop-filter:none}
+  .menu-open body{overflow:hidden}
+
+  .btn{padding:16px 24px}
+  .contact .ig,footer .cols a,footer .legal a{display:inline-block;padding:10px 0}
+  .contact .ig{display:block}
+}
+
+@media (max-width:900px){
+  body{font-size:17px}
+  .split,.oil,.oil.lino,.cultivar-grid{grid-template-columns:minmax(0,1fr)}
+  .split.rev>.media,.oil.lino .plate{order:0}
+  .cultivar,.cultivar+.cultivar{padding:36px 0 8px;border-left:0}
+  .cultivar+.cultivar{border-top:1px solid var(--line);margin-top:28px}
+  .oil{min-height:0}
+  .oil .plate{min-height:320px}
+  .step{grid-template-columns:1fr;gap:8px}
+  .band{height:min(56vw,60vh)}
+}
+
+@media (max-width:480px){
+  h2{font-size:clamp(34px,10.4vw,44px)}
+  .hero h1{font-size:clamp(28px,9.2vw,40px);letter-spacing:.12em;white-space:nowrap}
+  .hero .payoff{font-size:12px;letter-spacing:.2em}
+  .oil .plate{padding:32px 16px;min-height:290px}
+  .oil .plate .name{font-size:clamp(60px,20vw,84px)}
+  .oil .sheet{padding:36px 24px}
+  .spec div{grid-template-columns:1fr;gap:2px}
+  .facts{gap:14px}
+  .facts dd{font-size:11px;letter-spacing:.1em}
+  .contact .mail{font-size:clamp(24px,7.4vw,34px)}
+}
+
+@media (max-width:359px){
+  .brand{font-size:16px;letter-spacing:.14em}
+  .site-header .bar{gap:4px}
+}
+
+/* Phones held sideways */
+@media (max-height:480px) and (orientation:landscape){
+  .hero h1{font-size:32px}
+  .hero .payoff{margin-top:8px}
+  .hero .inner{padding-bottom:22px}
+  .nav a{font-size:22px;padding:10px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top">Terra Mala</a>
+    <nav class="nav" id="menu" aria-label="Principale">
+      <a href="#tenuta"><span lang="it">La Tenuta</span><span lang="en">The Estate</span></a>
+      <a href="#cultivar">Cultivar</a>
+      <a href="#oli"><span lang="it">Gli Oli</span><span lang="en">The Oils</span></a>
+      <a href="#famiglia"><span lang="it">La Famiglia</span><span lang="en">The Family</span></a>
+      <a href="#contatti"><span lang="it">Contatti</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-set="it" aria-pressed="true">IT</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+<section class="hero" style="background-image:url('https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/08/DSC03870.jpg?w=2000&ssl=1')">
+  <div class="video" aria-hidden="true">
+    <iframe src="https://player.vimeo.com/video/1220763705?background=1&autoplay=1&loop=1&muted=1&playsinline=1" allow="autoplay; fullscreen" tabindex="-1" title="Terra Mala"></iframe>
+  </div>
+  <div class="inner">
+    <h1>Terra Mala</h1>
+    <p class="payoff"><span lang="it">Olio extravergine d'oliva · Seminara, Calabria</span><span lang="en">Extra virgin olive oil · Seminara, Calabria</span></p>
+  </div>
+</section>
+
+<section class="intro" id="intro">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span lang="it">Tra le colline e il Tirreno</span><span lang="en">Between the hills and the Tyrrhenian</span></p>
+    <p class="lead" lang="it">Tra le colline della Calabria che guardano il Tirreno, Terra Mala nasce da uliveti radicati in una terra antica, modellata <em>dal sole, dal vento e dal tempo.</em></p>
+    <p class="lead" lang="en">Among the Calabrian hills overlooking the Tyrrhenian Sea, Terra Mala originates from olive groves rooted in an ancient land shaped <em>by the sun, the wind, and time.</em></p>
+  </div>
+</section>
+
+<section class="balance">
+  <div class="wrap split">
+    <div class="media tall reveal"><img loading="lazy" src="https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/08/DSC03863-2.jpg?w=1400&ssl=1" alt="Filare di ulivi nella tenuta Terra Mala"></div>
+    <div class="copy reveal">
+      <p class="eyebrow"><span lang="it">Il paesaggio</span><span lang="en">The landscape</span></p>
+      <h2 lang="it">Un equilibrio <em>raro</em></h2>
+      <h2 lang="en">A <em>rare</em> balance</h2>
+      <p lang="it">Qui la vicinanza del mare, i suoli ricchi di minerali e la vegetazione mediterranea creano un ambiente ideale per un'olivicoltura di qualità, profondamente legata al territorio.</p>
+      <p lang="en">Here, the proximity to the sea, mineral-rich soils, and lush Mediterranean flora create the ideal environment for high-quality olive growing, deeply tied to its origins.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tenuta">
+  <div class="wrap split rev">
+    <div class="media tall reveal"><img loading="lazy" src="https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/08/DSC03857.jpg?w=1400&ssl=1" alt="Sole tra i rami degli ulivi"></div>
+    <div class="copy reveal">
+      <p class="eyebrow"><span lang="it">La Tenuta</span><span lang="en">The Estate</span></p>
+      <h2 lang="it">Dodici ettari di <em>memoria agricola</em></h2>
+      <h2 lang="en">Twelve hectares of <em>farming heritage</em></h2>
+      <div lang="it">
+        <p>Terra Mala è una tenuta familiare situata tra le contrade Terra Mala e Santa Margherita, nel territorio di Seminara, in provincia di Reggio Calabria. Gli uliveti alternano piante secolari, custodi della memoria agricola del luogo, e impianti più recenti coltivati con la stessa attenzione alla qualità e alla sostenibilità.</p>
+        <p>L'area, storicamente vocata all'olivicoltura, è immersa in un contesto agricolo naturalmente integro, lontano da fonti di inquinamento.</p>
+      </div>
+      <div lang="en">
+        <p>Terra Mala is a family-owned estate nestled between the Terra Mala and Santa Margherita contrade in Seminara, in the province of Reggio Calabria. The groves combine centuries-old olive trees, guardians of the local agricultural heritage, with younger plantings cultivated with the same commitment to quality and sustainability.</p>
+        <p>Historically renowned for olive cultivation, the area sits within a pristine agricultural setting, far from pollution.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>12</dt><dd><span lang="it">Ettari</span><span lang="en">Hectares</span></dd></div>
+        <div><dt>40+</dt><dd><span lang="it">Anni di cura</span><span lang="en">Years of care</span></dd></div>
+        <div><dt>6</dt><dd>Cultivar</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-hidden="true">
+  <img loading="lazy" src="https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/08/DSC03870.jpg?w=2000&ssl=1" alt="">
+</section>
+
+<section id="cultivar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Le Cultivar</p>
+      <h2 lang="it">Due varietà, <em>una sola identità</em></h2>
+      <h2 lang="en">Two varieties, <em>one identity</em></h2>
+      <p lang="it">Nel territorio di Seminara, le cultivar Ottobratica e Sinopolese esprimono una forte identità territoriale. Dalla loro combinazione nasce un olio equilibrato, persistente e autenticamente mediterraneo.</p>
+      <p lang="en">In the hills of Seminara, the native Ottobratica and Sinopolese cultivars convey a powerful sense of place. Their blend results in a balanced, persistent, and genuinely Mediterranean extra virgin olive oil.</p>
+    </div>
+    <div class="cultivar-grid">
+      <article class="cultivar reveal">
+        <p class="num">01</p>
+        <h3>Ottobratica</h3>
+        <p class="role"><span lang="it">Freschezza e vivacità aromatica</span><span lang="en">Freshness and vibrant aromas</span></p>
+        <p lang="it">Conferisce freschezza e note erbacee, con sensazioni fruttate evidenti e molto persistenti.</p>
+        <p lang="en">It brings freshness and herbaceous notes, with distinct, long-lasting fruity sensations.</p>
+        <ul class="chips" lang="it"><li>Erba falciata</li><li>Carciofo selvatico</li><li>Verdura</li></ul>
+        <ul class="chips" lang="en"><li>Freshly mown grass</li><li>Wild artichoke</li><li>Vegetables</li></ul>
+      </article>
+      <article class="cultivar reveal">
+        <p class="num">02</p>
+        <h3>Sinopolese</h3>
+        <p class="role"><span lang="it">Struttura, intensità e profondità</span><span lang="en">Structure, intensity and depth</span></p>
+        <p lang="it">All'olfatto si esprime con un fruttato di oliva verde di media intensità.</p>
+        <p lang="en">On the nose, it displays a medium-intense green olive fruitiness.</p>
+        <ul class="chips" lang="it"><li>Banana acerba</li><li>Mandorla</li><li>Crucifere</li><li>Mela</li><li>Carciofo</li><li>Pomodoro</li></ul>
+        <ul class="chips" lang="en"><li>Unripe banana</li><li>Almond</li><li>Cruciferous greens</li><li>Apple</li><li>Artichoke</li><li>Tomato</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="oils" id="oli">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span lang="it">Gli Oli</span><span lang="en">The Oils</span></p>
+      <h2 lang="it">Seta e Lino, <em>due interpretazioni</em></h2>
+      <h2 lang="en">Seta and Lino, <em>two interpretations</em></h2>
+      <p lang="it">Un monovarietale di grande finezza e un blend di cinque cultivar: due modi di raccontare la stessa terra.</p>
+      <p lang="en">A single-variety oil of great finesse and a blend of five cultivars: two ways of telling the story of the same land.</p>
+    </div>
+
+    <article class="oil seta reveal">
+      <div class="plate">
+        <img loading="lazy" src="https://terramalaevo.it/wp-content/uploads/2026/08/Risorsa-7@4x.png" alt="">
+        <span class="name">SETA</span>
+      </div>
+      <div class="sheet">
+        <p class="eyebrow"><span lang="it">Monovarietale · Ottobratica</span><span lang="en">Single variety · Ottobratica</span></p>
+        <h3 lang="it">Finezza, equilibrio, <em>precisione aromatica</em></h3>
+        <h3 lang="en">Finesse, balance, <em>aromatic precision</em></h3>
+        <p lang="it">Seta nasce da olive Ottobratica raccolte nel territorio di Seminara. Al palato è armonioso e morbido, con un finale lungo, pulito e persistente, segnato da raffinati richiami vegetali e di mandorla.</p>
+        <p lang="en">Seta is crafted from Ottobratica olives harvested in Seminara. On the palate it is harmonious and smooth, with a long, clean, persistent finish marked by refined herbal and almond nuances.</p>
+        <dl class="spec" lang="it">
+          <div><dt>Al naso</dt><dd>Fruttato verde elegante: erba appena tagliata, mela fresca, carciofo, mandorla verde</dd></div>
+          <div><dt>Amaro</dt><dd>Delicato</dd></div>
+          <div><dt>Piccante</dt><dd>Misurato</dd></div>
+        </dl>
+        <dl class="spec" lang="en">
+          <div><dt>Nose</dt><dd>Elegant green fruitiness: freshly cut grass, crisp apple, artichoke, green almond</dd></div>
+          <div><dt>Bitterness</dt><dd>Delicate</dd></div>
+          <div><dt>Pungency</dt><dd>Measured</dd></div>
+        </dl>
+        <a class="btn" href="mailto:info@terramalaevo.it?subject=Seta"><span lang="it">Richiedi Seta</span><span lang="en">Enquire about Seta</span></a>
+      </div>
+    </article>
+
+    <article class="oil lino reveal">
+      <div class="plate">
+        <img loading="lazy" src="https://terramalaevo.it/wp-content/uploads/2026/08/Risorsa-6@4x.png" alt="">
+        <span class="name">LINO</span>
+      </div>
+      <div class="sheet">
+        <p class="eyebrow"><span lang="it">Blend · Cinque cultivar</span><span lang="en">Blend · Five cultivars</span></p>
+        <h3 lang="it">La nostra <em>interpretazione dell'olio</em></h3>
+        <h3 lang="en">Our <em>interpretation of olive oil</em></h3>
+        <p lang="it">Un blend costruito nel tempo attraverso esperienza, studio e assaggi. Un olio elegante e complesso, che interpreta la ricchezza varietale dei nostri oliveti con un profilo contemporaneo e riconoscibile.</p>
+        <p lang="en">A blend crafted over time through experience, study, and tasting. An elegant and complex oil that interprets the varietal richness of our groves through a modern, distinctive profile.</p>
+        <dl class="spec" lang="it">
+          <div><dt>Cultivar</dt><dd>Roggianella, Pendolino, Leccino, Bianco Lilla, Sinopolese</dd></div>
+          <div><dt>Carattere</dt><dd>Armonia, struttura e personalità</dd></div>
+        </dl>
+        <dl class="spec" lang="en">
+          <div><dt>Cultivars</dt><dd>Roggianella, Pendolino, Leccino, Bianco Lilla, Sinopolese</dd></div>
+          <div><dt>Character</dt><dd>Harmony, structure and personality</dd></div>
+        </dl>
+        <a class="btn" href="mailto:info@terramalaevo.it?subject=Lino"><span lang="it">Richiedi Lino</span><span lang="en">Enquire about Lino</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="family" id="famiglia">
+  <div class="wrap split">
+    <div class="media tall reveal"><img loading="lazy" src="https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/08/DSC03893-1.jpg?w=1400&ssl=1" alt="La tenuta Terra Mala"></div>
+    <div class="copy reveal">
+      <p class="eyebrow"><span lang="it">La Famiglia</span><span lang="en">The Family</span></p>
+      <h2 lang="it">Un passaggio <em>tra generazioni</em></h2>
+      <h2 lang="en">A journey <em>across generations</em></h2>
+      <div class="steps">
+        <div class="step">
+          <h3><span lang="it">Territorio</span><span lang="en">Land</span></h3>
+          <p lang="it">La storia di Terra Mala inizia oltre quarant'anni fa con Vincenzino Ippolito, che ha dedicato la propria vita alla cura degli ulivi e alla valorizzazione di questo territorio.</p>
+          <p lang="en">The story of Terra Mala began over forty years ago with Vincenzino Ippolito, who devoted his life to tending the olive trees and honoring this land.</p>
+        </div>
+        <div class="step">
+          <h3><span lang="it">Qualità</span><span lang="en">Quality</span></h3>
+          <p lang="it">Oggi la stessa esperienza agricola continua attraverso le figlie, che custodiscono il patrimonio familiare unendo memoria, cultura del paesaggio e ricerca costante della qualità.</p>
+          <p lang="en">Today that legacy is carried forward by his daughters, who preserve the family heritage by weaving together memory, respect for the landscape, and an uncompromising pursuit of quality.</p>
+        </div>
+        <div class="step">
+          <h3><span lang="it">Radici</span><span lang="en">Roots</span></h3>
+          <p lang="it">Un progetto che nasce dalla terra, cresce nel tempo e guarda al futuro senza perdere il legame con le proprie radici.</p>
+          <p lang="en">A project born from the land, rooted in history, and inspired by the future.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contatti">
+  <div class="wrap reveal">
+    <p class="eyebrow"><span lang="it">Contatti</span><span lang="en">Contact</span></p>
+    <h2 lang="it">Portate Terra Mala <em>sulla vostra tavola</em></h2>
+    <h2 lang="en">Bring Terra Mala <em>to your table</em></h2>
+    <p lang="it">Per ordini, disponibilità e informazioni sui nostri oli scriveteci: vi risponderemo personalmente.</p>
+    <p lang="en">For orders, availability and information about our oils, write to us: we will reply personally.</p>
+    <a class="mail" href="mailto:info@terramalaevo.it">info@terramalaevo.it</a>
+    <a class="ig" href="https://www.instagram.com/terramala_evo/" target="_blank" rel="noopener">Instagram · @terramala_evo</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="flogo" src="https://i0.wp.com/terramalaevo.it/wp-content/uploads/2026/09/logositoos%404x.png?w=300&ssl=1" alt="Terra Mala" width="84">
+        Azienda Agricola Tenute TerraMala<br>
+        Via Bruno Buozzi, 234 · 89015 Palmi (RC) · Italia
+      </div>
+      <div>
+        <a href="mailto:info@terramalaevo.it">info@terramalaevo.it</a><br>
+        <a href="https://www.instagram.com/terramala_evo/" target="_blank" rel="noopener">@terramala_evo</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>P.IVA 02178330805</span>
+      <a href="https://terramalaevo.it/privacy-policy/">Privacy Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, header=document.querySelector('.site-header');
+  var buttons=document.querySelectorAll('.lang button');
+  function setLang(l){
+    root.dataset.lang=l; root.lang=l;
+    buttons.forEach(function(b){b.setAttribute('aria-pressed', String(b.dataset.set===l));});
+    try{localStorage.setItem('tm-lang',l);}catch(e){}
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set);});});
+  try{var saved=localStorage.getItem('tm-lang'); if(saved==='en'||saved==='it') setLang(saved);}catch(e){}
+
+  var burger=document.querySelector('.burger');
+  function setMenu(open){
+    root.classList.toggle('menu-open',open);
+    burger.setAttribute('aria-expanded',String(open));
+  }
+  burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  document.querySelectorAll('.nav a,.site-header .brand').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&root.classList.contains('menu-open')){setMenu(false);burger.focus();}});
+  window.matchMedia('(min-width:1081px)').addEventListener('change',function(e){if(e.matches)setMenu(false);});
+
+  function onScroll(){header.classList.toggle('solid', window.scrollY>window.innerHeight*0.7);}
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  var items=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:0.12});
+  items.forEach(function(el){io.observe(el);});
+})();
+</script>
+</body>
+</html>
