@@ -212,7 +212,7 @@ section{padding:clamp(80px,11vw,160px) 0}
 .contact .mail{display:inline-block;margin-top:40px;font-family:var(--serif);font-size:clamp(28px,3.6vw,46px);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:4px}
 .contact .ig{display:block;margin-top:22px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:400}
 
-footer{background:var(--ink);color:rgba(246,241,231,.72);padding:64px 0 40px;font-size:15px}
+footer{background:var(--ink);color:rgba(246,241,231,.86);padding:64px 0 40px;font-size:18px}
 footer .cols{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap;align-items:flex-end}
 footer .flogo{filter:invert(1);opacity:.92;margin-bottom:22px}
 footer a{color:var(--ivory)}
@@ -223,10 +223,10 @@ footer .wrap{position:relative}
 @keyframes risalita{0%{transform:none}45%{transform:translateY(-38px)}46%{transform:translateY(38px)}100%{transform:none}}
 .to-top:hover{background:var(--ivory);border-color:var(--ivory);color:var(--ink)}
 .to-top:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-footer .legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(246,241,231,.16);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer .legal{margin-top:40px;padding-top:22px;border-top:1px solid rgba(246,241,231,.16);font-size:16px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 footer .credits{text-align:right}
-@media (max-width:700px){footer .legal{flex-direction:column}footer .credits{text-align:left}}
+@media (max-width:700px){footer .sep{display:none}footer .town{display:block}footer .legal{flex-direction:column}footer .credits{text-align:left}}
 
 /* Reveal */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s ease,transform 1s ease}
@@ -544,7 +544,7 @@ footer .credits{text-align:right}
       <div>
         <img class="flogo" loading="lazy" src="images/logo.webp" alt="Terra Mala" width="84" height="111">
         Azienda Agricola Tenute TerraMala<br>
-        Via Bruno Buozzi, 234 · 89015 Palmi (RC) · Italia
+        Via Bruno Buozzi, 234<span class="sep"> · </span><span class="town">89015 Palmi (RC) · Italia</span>
       </div>
       <div>
         <a href="mailto:info@terramalaevo.it">info@terramalaevo.it</a><br>
