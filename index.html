@@ -151,6 +151,8 @@ section{padding:clamp(80px,11vw,160px) 0}
 .section-head{max-width:46em;margin-bottom:clamp(48px,6vw,84px)}
 .section-head h2{margin:18px 0 24px}
 .section-head p{color:var(--ink-soft)}
+.head-photo{display:grid;grid-template-columns:1fr minmax(0,500px);gap:clamp(40px,6vw,90px);align-items:center;margin-bottom:clamp(48px,6vw,84px)}
+.head-photo .section-head{margin-bottom:0}
 .cultivar-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .cultivar{padding:48px 48px 12px 0}
 .cultivar+.cultivar{padding:48px 0 12px 48px;border-left:1px solid var(--line)}
@@ -163,8 +165,13 @@ section{padding:clamp(80px,11vw,160px) 0}
 
 /* Lavorazione */
 .process{background:var(--ivory-2)}
+.harvest{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:24px}
+.harvest img{width:100%;height:100%;aspect-ratio:4/5;object-fit:cover}
 .film{position:relative;display:grid;place-content:center;justify-items:center;gap:22px;aspect-ratio:16/9;overflow:hidden;background:var(--ink);color:var(--ivory);text-decoration:none}
-.film img{position:absolute;top:50%;left:50%;width:auto;height:78%;max-width:none;transform:translate(-50%,-50%);opacity:.13}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.film::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,rgba(20,24,14,.74),rgba(20,24,14,.4) 75%)}
+.film .play,.film .label{z-index:2}
+.film:hover img{transform:scale(1.03)}
 .film .play{position:relative;display:grid;place-items:center;width:84px;height:84px;border:1px solid var(--gold-light);border-radius:50%;color:var(--gold-light);transition:background .3s,color .3s,transform .4s}
 .film .play svg{width:30px;height:30px}
 .film .label{position:relative;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-align:center}
@@ -248,7 +255,7 @@ footer .credits{text-align:right}
 
 @media (max-width:900px){
   body{font-size:17px}
-  .split,.oil,.oil.lino,.cultivar-grid{grid-template-columns:minmax(0,1fr)}
+  .split,.oil,.oil.lino,.head-photo,.cultivar-grid{grid-template-columns:minmax(0,1fr)}
   .split.rev>.media,.oil.lino .plate{order:0}
   .cultivar,.cultivar+.cultivar{padding:36px 0 8px;border-left:0}
   .cultivar+.cultivar{border-top:1px solid var(--line);margin-top:28px}
@@ -266,6 +273,8 @@ footer .credits{text-align:right}
   .oil .plate .name{font-size:clamp(60px,20vw,84px)}
   .oil .sheet{padding:36px 24px}
   .spec div{grid-template-columns:1fr;gap:2px}
+  .harvest{grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .harvest img:first-child{grid-column:1/-1;aspect-ratio:4/3}
   .film{gap:14px}
   .film .play{width:60px;height:60px}
   .film .label{font-size:11px;letter-spacing:.12em}
@@ -366,17 +375,20 @@ footer .credits{text-align:right}
 </section>
 
 <section class="band" aria-hidden="true">
-  <img loading="lazy" src="images/uliveto-1600.webp" srcset="images/uliveto-900.webp 900w, images/uliveto-1600.webp 1600w, images/uliveto-2000.webp 2000w" sizes="100vw" width="1600" height="1067" alt="">
+  <img loading="lazy" src="images/rami-e-cielo-1600.webp" srcset="images/rami-e-cielo-800.webp 800w, images/rami-e-cielo-1600.webp 1600w" sizes="100vw" width="1600" height="1066" alt="">
 </section>
 
 <section id="cultivar">
   <div class="wrap">
+    <div class="head-photo">
     <div class="section-head reveal">
       <p class="eyebrow">Le Cultivar</p>
       <h2 lang="it">Due varietà, <em>una sola identità</em></h2>
       <h2 lang="en">Two varieties, <em>one identity</em></h2>
       <p lang="it">Nel territorio di Seminara, le cultivar Ottobratica e Sinopolese esprimono una forte identità territoriale. Dalla loro combinazione nasce un olio equilibrato, persistente e autenticamente mediterraneo.</p>
       <p lang="en">In the hills of Seminara, the native Ottobratica and Sinopolese cultivars convey a powerful sense of place. Their blend results in a balanced, persistent, and genuinely Mediterranean extra virgin olive oil.</p>
+    </div>
+      <div class="media wide reveal"><img loading="lazy" src="images/olive-sui-rami-1600.webp" srcset="images/olive-sui-rami-800.webp 800w, images/olive-sui-rami-1600.webp 1600w" sizes="(max-width:900px) 100vw, 500px" width="1600" height="1066" alt="Olive sui rami, tra il verde e il viola"></div>
     </div>
     <div class="cultivar-grid">
       <article class="cultivar reveal">
@@ -410,9 +422,14 @@ footer .credits{text-align:right}
       <p lang="it">Le reti vengono raccolte, gli scuotitori lavorano tra gli alberi e le olive appena raccolte vengono trasportate al frantoio, dove vengono lavate e preparate per la molitura.</p>
       <p lang="en">The nets are gathered, mechanical shakers work among the trees and freshly harvested olives are transported to the mill, where they are washed and prepared for milling.</p>
     </div>
+    <div class="harvest">
+      <img loading="lazy" src="images/olive-in-caduta-852.webp" srcset="images/olive-in-caduta-480.webp 480w, images/olive-in-caduta-852.webp 852w" sizes="(max-width:900px) 60vw, 360px" width="852" height="1065" alt="Le olive cadono dall’albero sulle reti">
+      <img loading="lazy" src="images/rete-in-spalla-852.webp" srcset="images/rete-in-spalla-480.webp 480w, images/rete-in-spalla-852.webp 852w" sizes="(max-width:900px) 60vw, 360px" width="852" height="1065" alt="Una rete piena di olive trascinata a spalla">
+      <img loading="lazy" src="images/raccolta-reti-852.webp" srcset="images/raccolta-reti-480.webp 480w, images/raccolta-reti-852.webp 852w" sizes="(max-width:900px) 60vw, 360px" width="852" height="1065" alt="Le reti vengono raccolte con le olive all’interno">
+    </div>
     <!-- Provvisorio: rimanda al reel. Con il file originale diventa un video nella pagina -->
     <a class="film" href="https://www.instagram.com/reel/Df7B6rmI0B_/" target="_blank" rel="noopener">
-      <img src="images/simbolo.webp" width="354" height="701" loading="lazy" alt="">
+      <img loading="lazy" src="images/olive-nella-rete-1600.webp" srcset="images/olive-nella-rete-800.webp 800w, images/olive-nella-rete-1600.webp 1600w" sizes="(max-width:1180px) 100vw, 1116px" width="1600" height="1066" alt="">
       <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
       <span class="label"><span lang="it">Guarda la lavorazione · Instagram</span><span lang="en">Watch the process · Instagram</span></span>
     </a>
