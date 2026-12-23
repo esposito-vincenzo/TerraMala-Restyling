@@ -106,7 +106,10 @@ section{padding:clamp(80px,11vw,160px) 0}
 /* Hero */
 .hero{--hero-h:max(100vh,340px);position:relative;height:var(--hero-h);padding:0;overflow:hidden;background:#1b1f15;color:#fff;display:grid;place-items:end center;text-align:center}
 .hero .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero .video{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+/* Simbolo sulla foto: stessa posizione e misura di quello nel video, che poi lo copre */
+.hero .symbol{position:absolute;top:50%;left:50%;width:auto;height:calc(max(56.25vw,var(--hero-h))*.277);transform:translate(-50%,-50%);filter:drop-shadow(0 2px 6px rgba(20,24,14,.35))}
+.hero .video{opacity:0;transition:opacity .9s ease;position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero .video.on{opacity:1}
 .hero .video iframe{position:absolute;top:50%;left:50%;width:max(100vw,calc(var(--hero-h)*1.7778));height:max(56.25vw,var(--hero-h));transform:translate(-50%,-50%);border:0}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,24,14,.45) 0%,rgba(20,24,14,.12) 35%,rgba(20,24,14,.55) 100%)}
 .hero .inner{width:100%;position:relative;z-index:2;padding:0 24px clamp(48px,9vh,96px)}
@@ -296,6 +299,7 @@ footer .credits{text-align:right}
 <main>
 <section class="hero">
   <img class="poster" src="images/uliveto-1600.webp" srcset="images/uliveto-900.webp 900w, images/uliveto-1600.webp 1600w, images/uliveto-2000.webp 2000w" sizes="max(100vw, 150vh)" width="1600" height="1067" fetchpriority="high" alt="">
+  <img class="symbol" src="images/simbolo.webp" width="354" height="701" fetchpriority="high" alt="">
   <div class="video" aria-hidden="true" data-src="https://player.vimeo.com/video/1220763705?background=1&amp;autoplay=1&amp;loop=1&amp;muted=1&amp;playsinline=1&amp;dnt=1"></div>
   <div class="inner">
     <h1>Terra Mala</h1>
@@ -559,6 +563,16 @@ footer .credits{text-align:right}
     if(window.matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData)) return;
     var f=document.createElement('iframe');
     f.src=box.dataset.src; f.title='Terra Mala'; f.tabIndex=-1; f.allow='autoplay; fullscreen';
+    // Il video compare solo quando scorre davvero; altrimenti restano foto e simbolo
+    function heard(e){
+      if(e.origin!=='https://player.vimeo.com'||e.source!==f.contentWindow) return;
+      var m=e.data; if(typeof m==='string'){try{m=JSON.parse(m);}catch(x){return;}}
+      if(m.event==='ready') f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:'timeupdate'}),e.origin);
+      else if((m.event==='playProgress'||m.event==='timeupdate')&&m.data&&m.data.seconds>0){
+        box.classList.add('on'); window.removeEventListener('message',heard);
+      }
+    }
+    window.addEventListener('message',heard);
     box.appendChild(f);
   });
 
