@@ -161,6 +161,16 @@ section{padding:clamp(80px,11vw,160px) 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
 .chips li{font-size:13px;letter-spacing:.06em;font-weight:400;padding:6px 14px;border:1px solid var(--line);border-radius:999px}
 
+/* Lavorazione */
+.process{background:var(--ivory-2)}
+.film{position:relative;display:grid;place-content:center;justify-items:center;gap:22px;aspect-ratio:16/9;overflow:hidden;background:var(--ink);color:var(--ivory);text-decoration:none}
+.film img{position:absolute;top:50%;left:50%;width:auto;height:78%;max-width:none;transform:translate(-50%,-50%);opacity:.13}
+.film .play{position:relative;display:grid;place-items:center;width:84px;height:84px;border:1px solid var(--gold-light);border-radius:50%;color:var(--gold-light);transition:background .3s,color .3s,transform .4s}
+.film .play svg{width:30px;height:30px}
+.film .label{position:relative;font-size:13px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+.film:hover .play{background:var(--gold-light);color:var(--ink);transform:scale(1.06)}
+.film:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
 /* Oils */
 .oils{background:var(--ink);color:var(--ivory)}
 .oils .section-head p{color:rgba(246,241,231,.7)}
@@ -256,6 +266,9 @@ footer .credits{text-align:right}
   .oil .plate .name{font-size:clamp(60px,20vw,84px)}
   .oil .sheet{padding:36px 24px}
   .spec div{grid-template-columns:1fr;gap:2px}
+  .film{gap:14px}
+  .film .play{width:60px;height:60px}
+  .film .label{font-size:11px;letter-spacing:.12em}
   .facts{gap:14px}
   .facts dd{font-size:11px;letter-spacing:.1em}
   .contact .mail{font-size:clamp(24px,7.4vw,34px)}
@@ -385,6 +398,24 @@ footer .credits{text-align:right}
         <ul class="chips" lang="en"><li>Unripe banana</li><li>Almond</li><li>Cruciferous greens</li><li>Apple</li><li>Artichoke</li><li>Tomato</li></ul>
       </article>
     </div>
+  </div>
+</section>
+
+<section class="process" id="lavorazione">
+  <div class="wrap reveal">
+    <div class="section-head">
+      <p class="eyebrow"><span lang="it">La lavorazione</span><span lang="en">The process</span></p>
+      <h2 lang="it">Dall’uliveto <em>al frantoio</em></h2>
+      <h2 lang="en">From the olive grove <em>to the mill</em></h2>
+      <p lang="it">Le reti vengono raccolte, gli scuotitori lavorano tra gli alberi e le olive appena raccolte vengono trasportate al frantoio, dove vengono lavate e preparate per la molitura.</p>
+      <p lang="en">The nets are gathered, mechanical shakers work among the trees and freshly harvested olives are transported to the mill, where they are washed and prepared for milling.</p>
+    </div>
+    <!-- Provvisorio: rimanda al reel. Con il file originale diventa un video nella pagina -->
+    <a class="film" href="https://www.instagram.com/reel/Df7B6rmI0B_/" target="_blank" rel="noopener">
+      <img src="images/simbolo.webp" width="354" height="701" loading="lazy" alt="">
+      <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12z"/></svg></span>
+      <span class="label"><span lang="it">Guarda la lavorazione · Instagram</span><span lang="en">Watch the process · Instagram</span></span>
+    </a>
   </div>
 </section>
 
