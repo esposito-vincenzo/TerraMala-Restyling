@@ -25,7 +25,7 @@
 |---|---|
 | **Cos'è** | Una proposta di restyling della homepage, realizzata come prototipo funzionante |
 | **Obiettivo** | Valorizzare fotografie, racconto e oli dell'azienda, con una lettura più semplice e un modo chiaro per richiedere i prodotti |
-| **Tecnologie** | HTML, CSS e JavaScript in un unico file, senza framework né build |
+| **Tecnologie** | HTML, CSS e JavaScript, senza framework né build |
 | **Lingue** | Italiano e inglese |
 | **Pubblicazione** | GitHub Pages |
 
@@ -41,6 +41,7 @@
 - **Selettore IT / EN:** una lingua alla volta, con la scelta ricordata alla visita successiva.
 - **Schede di Seta e Lino:** cultivar, note di degustazione e pulsante per richiederli via email.
 - **Cultivar a confronto:** Ottobratica e Sinopolese affiancate, con i rispettivi sentori.
+- **Prim'Olio in evidenza:** richiamo in apertura e fascia dedicata, con la corona d'ulivo che si disegna allo scorrimento.
 - **La famiglia in tre tappe:** territorio, qualità e radici.
 - **Responsive:** layout per telefono, tablet e desktop, con menu a tutto schermo sui dispositivi mobili.
 - **Movimento ridotto:** le comparse si disattivano con l'impostazione `prefers-reduced-motion`.
@@ -55,12 +56,18 @@ Non serve installare dipendenze: basta un server statico, per esempio quello di 
 python3 -m http.server 4174   # http://localhost:4174
 ```
 
-Fotografie, grafiche, video e caratteri sono caricati da servizi esterni, quindi serve la connessione a internet.
+Fotografie, grafiche e caratteri sono nel progetto. Solo il video di apertura arriva da Vimeo: senza connessione resta visibile la fotografia.
 
 ## Struttura
 
 ```text
 index.html          pagina completa: contenuti, stile e script
+privacy-policy/     informativa privacy, allo stesso indirizzo del sito attuale
+404.html            pagina di errore
+images/             fotografie in più dimensioni, grafiche e immagine per i social
+fonts/              caratteri e relative licenze
+robots.txt          indicazioni per i motori di ricerca
+sitemap.xml         elenco delle pagine
 icons/              favicon e icona per la schermata Home
 docs/screenshots/   immagini usate in questo README
 ```
@@ -74,10 +81,23 @@ Ogni push sul branch `main` aggiorna automaticamente l'anteprima su GitHub Pages
 ## Prima della versione definitiva
 
 - [ ] Fotografie delle bottiglie e della famiglia
-- [ ] Approvazione dei titoli e dei testi riscritti
+- [ ] Approvazione dei titoli e dei testi rielaborati
 - [ ] Scelta tra vendita online e richieste via email
-- [ ] Copia di immagini e video all'interno del progetto
-- [ ] Rimozione di `noindex` e pubblicazione sul dominio ufficiale
+- [x] Copia di immagini e caratteri all'interno del progetto
+- [ ] File originale del video, per non dipendere da Vimeo
+- [ ] Conferma del riconoscimento Prim'Olio
+- [ ] Approvazione dell'informativa privacy da parte dell'azienda
+- [ ] Messa online sul dominio ufficiale
+
+### Messa online
+
+Canonical, sitemap e anteprima social puntano già a `terramalaevo.it`.
+
+1. Rimuovere `<meta name="robots" …>` da `index.html` e `privacy-policy/index.html`.
+2. Salvare una copia del sito WordPress attuale.
+3. Impostare `terramalaevo.it` come dominio personalizzato in GitHub Pages.
+4. Nel DNS modificare solo i record del sito (`A` e `www`), **mai `MX`**, che gestisce la posta.
+5. Attivare HTTPS e verificare sito, email e anteprima dei link.
 
 ## Licenza
 
