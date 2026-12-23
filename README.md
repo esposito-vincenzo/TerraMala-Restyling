@@ -41,7 +41,6 @@
 - **Selettore IT / EN:** una lingua alla volta, con la scelta ricordata alla visita successiva.
 - **Schede di Seta e Lino:** cultivar, note di degustazione e pulsante per richiederli via email.
 - **Cultivar a confronto:** Ottobratica e Sinopolese affiancate, con i rispettivi sentori.
-- **Prim'Olio in evidenza:** richiamo in apertura e fascia dedicata, con la corona d'ulivo che si disegna allo scorrimento.
 - **La famiglia in tre tappe:** territorio, qualità e radici.
 - **Responsive:** layout per telefono, tablet e desktop, con menu a tutto schermo sui dispositivi mobili.
 - **Movimento ridotto:** le comparse si disattivano con l'impostazione `prefers-reduced-motion`.
@@ -85,7 +84,6 @@ Ogni push sul branch `main` aggiorna automaticamente l'anteprima su GitHub Pages
 - [ ] Scelta tra vendita online e richieste via email
 - [x] Copia di immagini e caratteri all'interno del progetto
 - [ ] File originale del video, per non dipendere da Vimeo
-- [ ] Conferma del riconoscimento Prim'Olio
 - [ ] Approvazione dell'informativa privacy da parte dell'azienda
 - [ ] Messa online sul dominio ufficiale
 
