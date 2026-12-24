@@ -80,11 +80,11 @@ Ogni push sul branch `main` aggiorna automaticamente l'anteprima su GitHub Pages
 ## Prima della versione definitiva
 
 - [ ] Fotografie delle bottiglie e della famiglia
-- [ ] Approvazione dei titoli e dei testi rielaborati
+- [x] Approvazione dei titoli e dei testi rielaborati
 - [ ] Scelta tra vendita online e richieste via email
 - [x] Copia di immagini e caratteri all'interno del progetto
 - [ ] File originale del video, per non dipendere da Vimeo
-- [ ] Approvazione dell'informativa privacy da parte dell'azienda
+- [x] Approvazione dell'informativa privacy da parte dell'azienda
 - [ ] Messa online sul dominio ufficiale
 
 ### Messa online
