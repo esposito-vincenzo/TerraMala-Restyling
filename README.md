@@ -1,91 +1,114 @@
-<h1 align="center">Terra Mala — Restyling</h1>
+<div align="center">
+
+<img src="brand/logo-card.png" alt="Terra Mala" width="220">
+
+**L'olio extravergine di Seminara, raccontato dal suo uliveto.**
+
+Restyling del sito di Terra Mala, azienda agricola calabrese che produce gli oli **Seta** e **Lino**: una pagina dal taglio editoriale, in italiano e in inglese, pensata anche per il telefono.
+
+[**🌐 Vedi l'anteprima online**](https://esposito-vincenzo.it/TerraMala-Restyling/)
+
+![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-663399?logo=css&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-f7df1e?logo=javascript&logoColor=black)
+![Senza dipendenze](https://img.shields.io/badge/dipendenze-nessuna-22271B)
+![Deploy](https://img.shields.io/badge/deploy-GitHub_Pages-222222?logo=github&logoColor=white)
+
+</div>
 
 <p align="center">
-  <b>Proposta di restyling del sito di Terra Mala, olio extravergine d'oliva di Seminara, in Calabria: una homepage dal taglio editoriale, bilingue e pensata anche per il telefono.</b>
-</p>
-
-<p align="center">
-  <a href="https://esposito-vincenzo.it/TerraMala-Restyling/"><b>🌐 Anteprima online</b></a> ·
-  <a href="#caratteristiche"><b>✨ Caratteristiche</b></a> ·
-  <a href="#avvio-in-locale"><b>⚙️ Avvio in locale</b></a>
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/home.jpg" alt="Schermata iniziale della proposta di restyling di Terra Mala" width="900">
+  <img src="docs/screenshots/home.jpg" alt="Apertura del sito con il video dell'uliveto e il simbolo dorato" width="900">
 </p>
 
 > [!NOTE]
-> Questa è una bozza dimostrativa, non il sito ufficiale dell'azienda, che si trova su [terramalaevo.it](https://terramalaevo.it/). Testi, immagini e marchi appartengono ai rispettivi titolari.
+> Questa è l'anteprima del nuovo sito. Finché il dominio non viene collegato, il sito ufficiale resta quello su [terramalaevo.it](https://terramalaevo.it/).
 
 ---
 
-## In breve
+## Il progetto
 
-| | |
-|---|---|
-| **Cos'è** | Una proposta di restyling della homepage, realizzata come prototipo funzionante |
-| **Obiettivo** | Valorizzare fotografie, racconto e oli dell'azienda, con una lettura più semplice e un modo chiaro per richiedere i prodotti |
-| **Tecnologie** | HTML, CSS e JavaScript, senza framework né build |
-| **Lingue** | Italiano e inglese |
-| **Pubblicazione** | GitHub Pages |
+Il nuovo sito mette al centro le fotografie, il racconto dell'azienda e i suoi oli, e offre un modo semplice per richiederli. La pagina segue il percorso dell'olio:
 
-## Direzione visiva
+1. **Il territorio**: il paesaggio di Seminara e la tenuta.
+2. **Le cultivar e la lavorazione**: Ottobratica e Sinopolese, poi la raccolta fino al frantoio.
+3. **Gli oli e la famiglia**: le schede di Seta e Lino, la storia dell'azienda e i contatti.
 
-- **Colori:** avorio `#F6F1E7`, verde oliva scuro `#22271B` e oro `#B8914A`, con il terracotta `#C8672F` riservato a Lino.
-- **Caratteri:** Cormorant Garamond per i titoli, Jost per i testi.
-- **Ritmo:** fotografie grandi, spazi ampi e comparse leggere allo scorrimento.
+| Olio | Tipo | Come richiederlo |
+|---|---|---|
+| **Seta** | Monovarietale, cultivar Ottobratica | Pulsante nella scheda, apre un'email con l'oggetto già scritto |
+| **Lino** | Blend di cinque cultivar | Pulsante nella scheda, apre un'email con l'oggetto già scritto |
 
-## Caratteristiche
+## Caratteristiche del sito
 
-- **Video a tutto schermo** in apertura.
-- **Selettore IT / EN:** una lingua alla volta, con la scelta ricordata alla visita successiva.
-- **Schede di Seta e Lino:** cultivar, note di degustazione e pulsante per richiederli via email.
-- **Cultivar a confronto:** Ottobratica e Sinopolese affiancate, con i rispettivi sentori.
-- **La famiglia in tre tappe:** territorio, qualità e radici.
-- **Responsive:** layout per telefono, tablet e desktop, con menu a tutto schermo sui dispositivi mobili.
-- **Movimento ridotto:** le comparse si disattivano con l'impostazione `prefers-reduced-motion`.
+- **Video a tutto schermo** in apertura: prima che parta si vedono la fotografia e il simbolo dorato, nello stesso punto in cui compare nel filmato.
+- **Italiano e inglese**, con la lingua scelta ricordata alla visita successiva.
+- **La lavorazione** in fotografie, con il collegamento al video su Instagram.
+- **Schede degli oli** con note di degustazione e pulsante di richiesta.
+- **Numeri animati** e comparse leggere allo scorrimento.
+- **Adatto a ogni schermo**: menu a tutto schermo, immagini in più dimensioni e freccia per tornare in cima.
+- **Movimento ridotto**: video e animazioni si disattivano con l'impostazione `prefers-reduced-motion`.
 
-<img src="docs/screenshots/seta.jpg" alt="Scheda dell'olio Seta con note di degustazione" width="900">
+<p align="center">
+  <img src="docs/screenshots/lavorazione.jpg" alt="Sezione La lavorazione con le fotografie della raccolta" width="445">
+  <img src="docs/screenshots/seta.jpg" alt="Scheda dell'olio Seta con le note di degustazione" width="445">
+</p>
 
-## Avvio in locale
+## Tecnologie
+
+- **HTML, CSS e JavaScript**, senza framework né build
+- [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) per i titoli e [Jost](https://fonts.google.com/specimen/Jost) per i testi, inclusi nel progetto
+- [Vimeo](https://vimeo.com/) per il video di apertura
+- [GitHub Pages](https://pages.github.com/) per la pubblicazione
+
+## Avvio rapido
 
 Non serve installare dipendenze: basta un server statico, per esempio quello di Python.
 
 ```bash
-python3 -m http.server 4174   # http://localhost:4174
+git clone https://github.com/esposito-vincenzo/TerraMala-Restyling.git
+cd TerraMala-Restyling
+python3 -m http.server 4174
 ```
 
-Fotografie, grafiche e caratteri sono nel progetto. Solo il video di apertura arriva da Vimeo: senza connessione resta visibile la fotografia.
+Il sito è disponibile su **http://localhost:4174/**. Solo il video arriva da internet: senza connessione resta visibile la fotografia.
 
-## Struttura
+## Struttura del progetto
 
-```text
-index.html          pagina completa: contenuti, stile e script
-privacy-policy/     informativa privacy, allo stesso indirizzo del sito attuale
-404.html            pagina di errore
-images/             fotografie in più dimensioni, grafiche e immagine per i social
-fonts/              caratteri e relative licenze
-robots.txt          indicazioni per i motori di ricerca
-sitemap.xml         elenco delle pagine
-icons/              favicon e icona per la schermata Home
-docs/screenshots/   immagini usate in questo README
+```
+TerraMala-Restyling/
+├── index.html              # Pagina completa: contenuti, stile e script
+├── privacy-policy/         # Informativa privacy, allo stesso indirizzo del sito attuale
+├── 404.html                # Pagina di errore
+├── brand/                  # Logo usato in questo README
+├── images/                 # Fotografie in più dimensioni, grafiche e immagine per i social
+├── fonts/                  # Caratteri e relative licenze
+├── icons/                  # Favicon e icona per la schermata Home
+├── docs/screenshots/       # Schermate di questo README
+├── robots.txt              # Indicazioni per i motori di ricerca
+└── sitemap.xml             # Elenco delle pagine
 ```
 
-I testi sono in `index.html`: ogni contenuto è presente nelle due lingue, distinto dagli attributi `lang="it"` e `lang="en"`.
+## Personalizzazione
 
-## Pubblicazione
+### Testi
+I testi sono in [`index.html`](index.html). Ogni contenuto è presente nelle due lingue, distinto dagli attributi `lang="it"` e `lang="en"`: quando se ne modifica uno va aggiornato anche l'altro.
 
-Ogni push sul branch `main` aggiorna automaticamente l'anteprima su GitHub Pages. La pagina contiene un'istruzione `noindex`, che chiede ai motori di ricerca di non indicizzare la bozza.
+### Fotografie
+Ogni fotografia è in [`images/`](images/) in più larghezze, indicate alla fine del nome (per esempio `olive-sui-rami-800.webp` e `olive-sui-rami-1600.webp`). Il browser sceglie quella adatta allo schermo.
 
-## Prima della versione definitiva
+### Colori
+I colori sono variabili CSS all'inizio di `index.html`:
 
-- [ ] Fotografie delle bottiglie e della famiglia
-- [x] Approvazione dei titoli e dei testi rielaborati
-- [ ] Scelta tra vendita online e richieste via email
-- [x] Copia di immagini e caratteri all'interno del progetto
-- [ ] File originale del video, per non dipendere da Vimeo
-- [x] Approvazione dell'informativa privacy da parte dell'azienda
-- [ ] Messa online sul dominio ufficiale
+| Variabile | Colore | Uso |
+|---|---|---|
+| `--ivory` | `#F6F1E7` | Sfondo principale |
+| `--ink` | `#22271B` | Testi e sezioni scure |
+| `--gold` | `#B8914A` | Dettagli |
+| `--terracotta` | `#C8672F` | Olio Lino |
+
+## Deploy
+
+Ogni push sul branch `main` aggiorna in automatico l'anteprima su **GitHub Pages**. La pagina contiene un'istruzione `noindex`, che chiede ai motori di ricerca di non indicizzarla finché non è definitiva.
 
 ### Messa online
 
@@ -96,6 +119,16 @@ Canonical, sitemap e anteprima social puntano già a `terramalaevo.it`.
 3. Impostare `terramalaevo.it` come dominio personalizzato in GitHub Pages.
 4. Nel DNS modificare solo i record del sito (`A` e `www`), **mai `MX`**, che gestisce la posta.
 5. Attivare HTTPS e verificare sito, email e anteprima dei link.
+
+## Roadmap
+
+- [ ] Fotografie delle bottiglie e della famiglia
+- [x] Approvazione dei titoli e dei testi rielaborati
+- [ ] Scelta tra vendita online e richieste via email
+- [x] Copia di immagini e caratteri all'interno del progetto
+- [ ] File originale del video, per non dipendere da Vimeo
+- [x] Approvazione dell'informativa privacy da parte dell'azienda
+- [ ] Messa online sul dominio ufficiale
 
 ## Licenza
 
