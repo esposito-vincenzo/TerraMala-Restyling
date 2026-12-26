@@ -6,7 +6,7 @@
 
 Restyling del sito di Terra Mala, azienda agricola calabrese che produce gli oli **Seta** e **Lino**: una pagina dal taglio editoriale, in italiano e in inglese, pensata anche per il telefono.
 
-[**🌐 Vedi l'anteprima online**](https://esposito-vincenzo.it/TerraMala-Restyling/)
+[**🌐 Vedi il sito live**](https://terramalaevo.it/)
 
 ![HTML5](https://img.shields.io/badge/HTML5-e34f26?logo=html5&logoColor=white)
 ![CSS](https://img.shields.io/badge/CSS-663399?logo=css&logoColor=white)
@@ -19,9 +19,6 @@ Restyling del sito di Terra Mala, azienda agricola calabrese che produce gli oli
 <p align="center">
   <img src="docs/screenshots/home.jpg" alt="Apertura del sito con il video dell'uliveto e il simbolo dorato" width="900">
 </p>
-
-> [!NOTE]
-> Questa è l'anteprima del nuovo sito. Finché il dominio non viene collegato, il sito ufficiale resta quello su [terramalaevo.it](https://terramalaevo.it/).
 
 ---
 
@@ -120,6 +117,7 @@ TerraMala-Restyling/
 ├── images/                 # Fotografie in più dimensioni, grafiche e immagine per i social
 ├── icons/                  # Favicon e icona per la schermata Home
 ├── docs/screenshots/       # Schermate di questo README
+├── CNAME                   # Dominio del sito
 ├── robots.txt              # Indicazioni per i motori di ricerca
 └── sitemap.xml             # Elenco delle pagine
 ```
@@ -147,17 +145,18 @@ Colori e carattere sono variabili CSS all'inizio di `index.html` e seguono le [l
 
 ## Deploy
 
-Ogni push sul branch `main` aggiorna in automatico l'anteprima su **GitHub Pages**. La pagina contiene un'istruzione `noindex`, che chiede ai motori di ricerca di non indicizzarla finché non è definitiva.
+Il sito è online su [terramalaevo.it](https://terramalaevo.it/). Ogni push sul branch `main` lo aggiorna in automatico tramite **GitHub Pages**.
 
-### Messa online
+### Dominio
 
-Canonical, sitemap e anteprima social puntano già a `terramalaevo.it`.
+Il file [`CNAME`](CNAME) collega il progetto al dominio, i cui DNS sono gestiti su Aruba:
 
-1. Rimuovere `<meta name="robots" …>` da `index.html` e `privacy-policy/index.html`.
-2. Salvare una copia del sito WordPress attuale.
-3. Impostare `terramalaevo.it` come dominio personalizzato in GitHub Pages.
-4. Nel DNS modificare solo i record del sito (`A` e `www`), **mai `MX`**, che gestisce la posta.
-5. Attivare HTTPS e verificare sito, email e anteprima dei link.
+| Tipo | Nome | Valore |
+|---|---|---|
+| `A` | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `CNAME` | `www` | `esposito-vincenzo.github.io` |
+
+I record della posta (`MX`, `mx`, `imap`) restano su Aruba e **non vanno modificati**. Il certificato HTTPS viene emesso e rinnovato da GitHub.
 
 ## Roadmap
 
@@ -167,7 +166,9 @@ Canonical, sitemap e anteprima social puntano già a `terramalaevo.it`.
 - [x] Copia di immagini e caratteri all'interno del progetto
 - [ ] File originale del video, per non dipendere da Vimeo
 - [x] Approvazione dell'informativa privacy da parte dell'azienda
-- [ ] Messa online sul dominio ufficiale
+- [x] Messa online sul dominio ufficiale
+- [ ] Certificato HTTPS anche per `www.terramalaevo.it`
+- [ ] Copia del vecchio sito WordPress prima della disdetta
 
 ## Licenza
 
