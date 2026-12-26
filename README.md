@@ -53,10 +53,47 @@ Il nuovo sito mette al centro le fotografie, il racconto dell'azienda e i suoi o
   <img src="docs/screenshots/seta.jpg" alt="Scheda dell'olio Seta con le note di degustazione" width="445">
 </p>
 
+## Linee guida del brand
+
+Sintesi della *Brand Guide Terra Mala 2026*, fornita dall'azienda, e di come viene applicata al sito.
+
+### Logo
+Il marchio è composto dal **simbolo** e dalla scritta **TERRA MALA**. La guida prevede:
+
+- solo simbolo;
+- solo scritta, su una riga;
+- simbolo a sinistra e scritta su due righe;
+- simbolo al centro, con TERRA sopra e MALA sotto;
+- simbolo bianco in un riquadro nero, con la scritta sotto.
+
+### Carattere
+La scritta è in **PingFang TC Semibold**, con spaziatura tra le lettere **-50**. Nel sito è un disegno vettoriale, quindi resta identica su ogni dispositivo. Titoli e testi usano il carattere di sistema, come nel sito precedente.
+
+### Palette
+
+<p align="center">
+  <img src="brand/palette.svg" alt="Palette: rosso #A90001, sabbia #EAC891, arancio #EC7329, tortora #C09D7A" width="900">
+</p>
+
+> [!NOTE]
+> Nella guida il codice del tortora è incompleto (`#c09d7…`): l'ultima cifra è da confermare con l'azienda.
+
+### Abbinamenti ammessi per la scritta
+
+| Sfondo | Colori della scritta |
+|---|---|
+| **Rosso** | Nero, sabbia, arancio |
+| **Sabbia** | Nero, rosso, arancio |
+| **Arancio** | Nero, sabbia |
+| **Tortora** | Nero, rosso |
+
+Per i testi piccoli contano anche i contrasti: l'arancio su rosso o su sabbia va riservato a scritte grandi ed elementi decorativi.
+
 ## Tecnologie
 
 - **HTML, CSS e JavaScript**, senza framework né build
-- [Cormorant Garamond](https://fonts.google.com/specimen/Cormorant+Garamond) per i titoli e [Jost](https://fonts.google.com/specimen/Jost) per i testi, inclusi nel progetto
+- **Carattere di sistema** come nel sito precedente (San Francisco su iPhone e Mac, Segoe UI su Windows, Roboto su Android), senza font da scaricare
+- **Logotipo vettoriale** in PingFang TC Semibold, come da guida del marchio
 - [Vimeo](https://vimeo.com/) per il video di apertura
 - [GitHub Pages](https://pages.github.com/) per la pubblicazione
 
@@ -79,9 +116,8 @@ TerraMala-Restyling/
 ├── index.html              # Pagina completa: contenuti, stile e script
 ├── privacy-policy/         # Informativa privacy, allo stesso indirizzo del sito attuale
 ├── 404.html                # Pagina di errore
-├── brand/                  # Logo usato in questo README
+├── brand/                  # Logo e palette usati in questo README
 ├── images/                 # Fotografie in più dimensioni, grafiche e immagine per i social
-├── fonts/                  # Caratteri e relative licenze
 ├── icons/                  # Favicon e icona per la schermata Home
 ├── docs/screenshots/       # Schermate di questo README
 ├── robots.txt              # Indicazioni per i motori di ricerca
@@ -96,15 +132,18 @@ I testi sono in [`index.html`](index.html). Ogni contenuto è presente nelle due
 ### Fotografie
 Ogni fotografia è in [`images/`](images/) in più larghezze, indicate alla fine del nome (per esempio `olive-sui-rami-800.webp` e `olive-sui-rami-1600.webp`). Il browser sceglie quella adatta allo schermo.
 
-### Colori
-I colori sono variabili CSS all'inizio di `index.html`:
+### Colori e carattere
+Colori e carattere sono variabili CSS all'inizio di `index.html` e seguono le [linee guida del brand](#linee-guida-del-brand).
 
-| Variabile | Colore | Uso |
+| Variabile | Valore | Uso nel sito |
 |---|---|---|
-| `--ivory` | `#F6F1E7` | Sfondo principale |
-| `--ink` | `#22271B` | Testi e sezioni scure |
-| `--gold` | `#B8914A` | Dettagli |
-| `--terracotta` | `#C8672F` | Olio Lino |
+| `--red` | `#A90001` | Accenti, sezione degli oli |
+| `--sand` | `#EAC891` | Contatti, scheda Seta, testi sul rosso |
+| `--orange` | `#EC7329` | Scheda Lino |
+| `--taupe` | `#C09D7A` | Tortora di riferimento; le linee ne usano una versione trasparente (`--line`) |
+| `--paper`, `--paper-2` | `#FCF8F1`, `#F7ECDA` | Sfondi chiari, tinte tenui della sabbia |
+| `--ink` | `#101418` | Testi e piè di pagina |
+| `--sans` | Carattere di sistema | Titoli e testi |
 
 ## Deploy
 
